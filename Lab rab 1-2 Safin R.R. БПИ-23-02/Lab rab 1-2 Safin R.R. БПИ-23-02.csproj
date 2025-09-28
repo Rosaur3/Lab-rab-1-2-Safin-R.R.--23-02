@@ -59,7 +59,6 @@
     <Compile Include="Figure.cs" />
     <Compile Include="Rectangle.cs" />
     <Compile Include="Romb.cs" />
-    <Compile Include="ShapeInter.cs" />
     <Page Include="MainWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>

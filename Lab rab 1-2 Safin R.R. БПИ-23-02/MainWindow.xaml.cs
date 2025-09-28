@@ -17,6 +17,14 @@ namespace Lab_rab_1_2_Safin_R.R.БПИ_23_02
 {
     public partial class MainWindow : Window
     {
+        public Rectangle Rectangle { get; set; }
+        public Romb Rhombus { get; set; }
+        public Ellipse Ellipse { get; set; }
+
+        private TextBox widthTextBox, heightTextBox;
+        private TextBox diagonal1TextBox, diagonal2TextBox;
+        private TextBox semiMajorTextBox, semiMinorTextBox;
+
         public MainWindow()
         {
             InitializeComponent();
@@ -26,85 +34,85 @@ namespace Lab_rab_1_2_Safin_R.R.БПИ_23_02
         private void FigureComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             ParamsPanel.Children.Clear();
-            string figure = (FigureComboBox.SelectedItem as ComboBoxItem)?.Content.ToString();
 
-            switch (figure)
+            string selectedFigure = ((ComboBoxItem)FigureComboBox.SelectedItem)?.Content.ToString();
+            switch (selectedFigure)
             {
                 case "Прямоугольник":
-                    AddParam("Ширина:");
-                    AddParam("Высота:");
+                    AddParameterField("Ширина:", ref widthTextBox);
+                    AddParameterField("Высота:", ref heightTextBox);
                     break;
-
                 case "Ромб":
-                    AddParam("Сторона:");
-                    AddParam("Высота:");
+                    AddParameterField("Диагональ 1:", ref diagonal1TextBox);
+                    AddParameterField("Диагональ 2:", ref diagonal2TextBox);
                     break;
-
                 case "Эллипс":
-                    AddParam("Большая полуось (a):");
-                    AddParam("Малая полуось (b):");
+                    AddParameterField("Большая полуось:", ref semiMajorTextBox);
+                    AddParameterField("Малая полуось:", ref semiMinorTextBox);
                     break;
             }
         }
 
-        private void AddParam(string label)
+        private void AddParameterField(string label, ref TextBox textBox)
         {
-            StackPanel sp = new StackPanel { Orientation = Orientation.Horizontal};
-            sp.Children.Add(new TextBlock { Text = label, Width = 150, VerticalAlignment = VerticalAlignment.Center });
-            sp.Children.Add(new TextBox { Width = 100 });
-            ParamsPanel.Children.Add(sp);
+            var stackPanel = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 0, 0, 5) };
+            stackPanel.Children.Add(new TextBlock { Text = label, VerticalAlignment = VerticalAlignment.Center, Width = 120 });
+            textBox = new TextBox { Width = 100 };
+            stackPanel.Children.Add(textBox);
+            ParamsPanel.Children.Add(stackPanel);
         }
 
         private void CalculateButton_Click(object sender, RoutedEventArgs e)
         {
-            string figure = (FigureComboBox.SelectedItem as ComboBoxItem)?.Content.ToString();
             try
             {
-                Figure fig = null;
+                string selectedFigure = ((ComboBoxItem)FigureComboBox.SelectedItem)?.Content.ToString();
+                Figure figure = null;
 
-                if (figure == "Прямоугольник")
+                switch (selectedFigure)
                 {
-                    double width = GetParamValue(0);
-                    double height = GetParamValue(1);
-                    fig = new Rectangle(width, height);
-                }
-                else if (figure == "Ромб")
-                {
-                    double side = GetParamValue(0);
-                    double height = GetParamValue(1);
-                    fig = new Romb(side, height);
-                }
-                else if (figure == "Эллипс")
-                {
-                    double a = GetParamValue(0);
-                    double b = GetParamValue(1);
-                    fig = new Ellipse(a, b);
+                    case "Прямоугольник":
+                        double width = ParseDouble(widthTextBox?.Text, "Ширина");
+                        double height = ParseDouble(heightTextBox?.Text, "Высота");
+                        Rectangle = new Rectangle("Прямоугольник", width, height); // Установка свойства
+                        figure = Rectangle;
+                        break;
+                    case "Ромб":
+                        double d1 = ParseDouble(diagonal1TextBox?.Text, "Диагональ 1");
+                        double d2 = ParseDouble(diagonal2TextBox?.Text, "Диагональ 2");
+                        Rhombus = new Romb("Ромб", d1, d2); // Установка свойства
+                        figure = Rhombus;
+                        break;
+                    case "Эллипс":
+                        double a = ParseDouble(semiMajorTextBox?.Text, "Большая полуось");
+                        double b = ParseDouble(semiMinorTextBox?.Text, "Малая полуось");
+                        Ellipse = new Ellipse("Эллипс", a, b); // Установка свойства
+                        figure = Ellipse;
+                        break;
+                    default:
+                        ResultTextBlock.Text = "Выберите фигуру.";
+                        return;
                 }
 
-                if (fig != null)
-                {
-                    ResultTextBlock.Text =
-                        $"{fig.Name}\n" +
-                        $"Площадь = {fig.GetArea():F2}\n" +
-                        $"Периметр = {fig.GetPerimeter():F2}";
-                }
+                ResultTextBlock.Text = $"{figure.Name}:\n" +
+                                       $"Площадь: {figure.Area():F2}\n" +
+                                       $"Периметр: {figure.Perimeter():F2}";
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Ошибка: " + ex.Message, "Ошибка ввода", MessageBoxButton.OK, MessageBoxImage.Error);
+                ResultTextBlock.Text = $"Ошибка: {ex.Message}";
             }
         }
 
-        private double GetParamValue(int index)
+        private double ParseDouble(string text, string paramName)
         {
-            if (index < ParamsPanel.Children.Count)
-            {
-                StackPanel sp = ParamsPanel.Children[index] as StackPanel;
-                TextBox tb = sp.Children[1] as TextBox;
-                if (double.TryParse(tb.Text, out double value) && value > 0)
-                    return value;
-            }
-            throw new Exception("Некорректные параметры");
+            if (string.IsNullOrWhiteSpace(text))
+                throw new ArgumentException($"{paramName} не может быть пустой.");
+            if (!double.TryParse(text, out double value))
+                throw new ArgumentException($"{paramName} должна быть числом.");
+            if (value <= 0)
+                throw new ArgumentException($"{paramName} должна быть положительным числом.");
+            return value;
         }
     }
 }

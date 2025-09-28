@@ -8,18 +8,38 @@ namespace Lab_rab_1_2_Safin_R.R.БПИ_23_02
 {
     public class Romb : Figure
     {
-        public double Side { get; set; }
-        public double Height { get; set; }
-
-        public Romb(double side, double height)
-            : base("Ромб")
+        private double _diagonal1;
+        private double _diagonal2;
+        public double Diagonal1
         {
-            Side = side;
-            Height = height;
+            get => _diagonal1;
+            set
+            {
+                if (value <= 0)
+                    throw new ArgumentException("Диагональ 1 должна быть положительным числом.");
+                _diagonal1 = value;
+            }
         }
-
-        public override double GetArea() => Side * Height;
-
-        public override double GetPerimeter() => 4 * Side;
+        public double Diagonal2
+        {
+            get => _diagonal2;
+            set
+            {
+                if (value <= 0)
+                    throw new ArgumentException("Диагональ 2 должна быть положительным числом.");
+                _diagonal2 = value;
+            }
+        }
+        public Romb(string name, double diagonal1, double diagonal2) : base(name)
+        {
+            Diagonal1 = diagonal1;
+            Diagonal2 = diagonal2;
+        }
+        public override double Area() => (Diagonal1 * Diagonal2) / 2;
+        public override double Perimeter()
+        {
+            double side = Math.Sqrt(Math.Pow(Diagonal1 / 2, 2) + Math.Pow(Diagonal2 / 2, 2));
+            return 4 * side;
+        }
     }
 }

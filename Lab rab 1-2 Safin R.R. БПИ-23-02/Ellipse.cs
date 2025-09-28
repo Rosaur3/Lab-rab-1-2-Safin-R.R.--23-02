@@ -8,27 +8,38 @@ namespace Lab_rab_1_2_Safin_R.R.БПИ_23_02
 {
     public class Ellipse : Figure
     {
-        public double RadiusA { get; set; }
-        public double RadiusB { get; set; }
-
-        public Ellipse(double a, double b)
-            : base("Эллипс")
+        private double _semiMajor;
+        private double _semiMinor;
+        public double SemiMajor
         {
-            RadiusA = a;
-            RadiusB = b;
+            get => _semiMajor;
+            set
+            {
+                if (value <= 0)
+                    throw new ArgumentException("Большая полуось должна быть положительным числом.");
+                _semiMajor = value;
+            }
         }
-
-        public override double GetArea() => Math.PI * RadiusA * RadiusB;
-
-        public override double GetPerimeter()
+        public double SemiMinor
         {
-            double h = Math.Pow((RadiusA - RadiusB), 2) / Math.Pow((RadiusA + RadiusB), 2);
-            return Math.PI * (RadiusA + RadiusB) * (1 + (3 * h) / (10 + Math.Sqrt(4 - 3 * h)));
+            get => _semiMinor;
+            set
+            {
+                if (value <= 0)
+                    throw new ArgumentException("Малая полуось должна быть положительным числом.");
+                _semiMinor = value;
+            }
         }
-
-        public override void PrintInfo()
+        public Ellipse(string name, double semiMajor, double semiMinor) : base(name)
         {
-            Console.WriteLine($"{Name}: большая полуось = {RadiusA}, малая полуось = {RadiusB}");
+            SemiMajor = semiMajor;
+            SemiMinor = semiMinor;
+        }
+        public override double Area() => Math.PI * SemiMajor * SemiMinor;
+        public override double Perimeter()
+        {
+            double a = SemiMajor, b = SemiMinor;
+            return Math.PI * (3 * (a + b) - Math.Sqrt((3 * a + b) * (a + 3 * b)));
         }
     }
 }

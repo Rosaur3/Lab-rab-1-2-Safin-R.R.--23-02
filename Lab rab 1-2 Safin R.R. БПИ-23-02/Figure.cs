@@ -7,22 +7,16 @@ using System.Windows.Shapes;
 
 namespace Lab_rab_1_2_Safin_R.R.БПИ_23_02
 {
-    public abstract class Figure : InterShape
+    public abstract class Figure
     {
         public string Name { get; set; }
-
         protected Figure(string name)
         {
+            if (string.IsNullOrWhiteSpace(name))
+                throw new ArgumentException("Имя фигуры не может быть пустым.");
             Name = name;
-            Console.WriteLine($"Создана фигура: {Name}");
         }
-
-        public virtual void PrintInfo()
-        {
-            Console.WriteLine($"Фигура: {Name}");
-        }
-
-        public abstract double GetArea();
-        public abstract double GetPerimeter();
+        public abstract double Area();
+        public abstract double Perimeter();
     }
 }
