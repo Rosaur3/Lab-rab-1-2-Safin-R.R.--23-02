@@ -17,6 +17,7 @@ namespace Lab_rab_1_2_Safin_R.R.БПИ_23_02
 {
     public partial class MainWindow : Window
     {
+        private bool isDarkTheme = false; // текущее состояние темы
         public Rectangle Rectangle { get; set; }
         public Romb Rhombus { get; set; }
         public Ellipse Ellipse { get; set; }
@@ -113,6 +114,68 @@ namespace Lab_rab_1_2_Safin_R.R.БПИ_23_02
             if (value <= 0)
                 throw new ArgumentException($"{paramName} должна быть положительным числом.");
             return value;
+        }
+
+        private void ToggleTheme_Click(object sender, RoutedEventArgs e)
+        {
+            if (!isDarkTheme)
+            {
+                // Тёмная тема
+                this.Background = new SolidColorBrush(Color.FromRgb(45, 45, 48));
+                SetControlsTheme(this, Colors.LimeGreen, Color.FromRgb(30, 30, 30)); // белый текст, серый фон контролов
+            }
+            else
+            {
+                // Светлая тема
+                this.Background = new SolidColorBrush(Colors.WhiteSmoke);
+                SetControlsTheme(this, Colors.Black, Colors.White);
+            }
+
+            isDarkTheme = !isDarkTheme; // переключаем флаг
+        }
+
+        private void SetControlsTheme(DependencyObject parent, Color foreground, Color background)
+        {
+            foreach (var child in LogicalTreeHelper.GetChildren(parent))
+            {
+                if (child is Control control)
+                {
+                    control.Foreground = new SolidColorBrush(foreground);
+                    control.Background = new SolidColorBrush(background);
+                    control.BorderBrush = new SolidColorBrush(foreground);
+                }
+
+                if (child is Panel panel)
+                {
+                    panel.Background = new SolidColorBrush(background);
+                }
+
+                if (child is TextBlock textBlock)
+                {
+                    textBlock.Foreground = new SolidColorBrush(foreground);
+                }
+
+                if (child is Border border)
+                {
+                    border.Background = new SolidColorBrush(background);
+                    border.BorderBrush = new SolidColorBrush(foreground);
+                }
+
+                if (child is ComboBox combo)
+                {
+                    combo.Foreground = new SolidColorBrush(foreground);
+                    combo.Background = new SolidColorBrush(background);
+                }
+
+                if (child is Window window)
+                {
+                    window.Background = new SolidColorBrush(background);
+                }
+
+                // Рекурсивный обход
+                if (child is DependencyObject dep)
+                    SetControlsTheme(dep, foreground, background);
+            }
         }
     }
 }

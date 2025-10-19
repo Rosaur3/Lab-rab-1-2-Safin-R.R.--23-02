@@ -8,29 +8,36 @@
         Title="Геометрические фигуры" Height="400" Width="400" MinHeight="250" MinWidth="300">
     <Grid Margin="15">
         <Grid.RowDefinitions>
+            <RowDefinition Height="20"/>
+            <RowDefinition Height="5"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
-
-        <StackPanel Orientation="Horizontal" Grid.Row="0" Margin="0 0 0 10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition Width="100"/>
+        </Grid.ColumnDefinitions>
+        <Button Content="Сменить тему" Click="ToggleTheme_Click" Grid.Column="1" Margin="0,0,3,0"/>
+        <StackPanel Orientation="Horizontal" Grid.Row="2" Margin="0 0 0 10" Grid.ColumnSpan="2">
             <TextBlock Text="Фигура:" VerticalAlignment="Center" Margin="0 0 10 0"/>
-            <ComboBox x:Name="FigureComboBox" Width="200" SelectionChanged="FigureComboBox_SelectionChanged">
+            <ComboBox x:Name="FigureComboBox" Width="300" SelectionChanged="FigureComboBox_SelectionChanged">
                 <ComboBoxItem Content="Прямоугольник"/>
                 <ComboBoxItem Content="Ромб"/>
                 <ComboBoxItem Content="Эллипс"/>
             </ComboBox>
         </StackPanel>
 
-        <StackPanel x:Name="ParamsPanel" Grid.Row="1" Margin="0 0 0 10">
+        <StackPanel x:Name="ParamsPanel" Grid.Row="3" Margin="0 0 0 10">
         </StackPanel>
 
-        <TextBlock x:Name="ResultTextBlock" Grid.Row="2" 
+        <TextBlock x:Name="ResultTextBlock" Grid.Row="4" 
                    FontSize="16" FontWeight="Bold" 
                    TextWrapping="Wrap" />
 
-        <Button Grid.Row="3" Content="Рассчитать" Height="40" 
-                Click="CalculateButton_Click"/>
+        <Button Grid.Row="5" Content="Рассчитать" Height="40" 
+                Click="CalculateButton_Click"
+                Grid.ColumnSpan="2"/>
     </Grid>
 </Window>
