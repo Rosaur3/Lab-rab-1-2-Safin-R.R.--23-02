@@ -17,7 +17,7 @@ namespace Lab_rab_1_2_Safin_R.R.БПИ_23_02
 {
     public partial class MainWindow : Window
     {
-        private bool isDarkTheme = false; // текущее состояние темы
+        private bool isDarkTheme = false;
         public Rectangle Rectangle { get; set; }
         public Romb Rhombus { get; set; }
         public Ellipse Ellipse { get; set; }
@@ -29,7 +29,6 @@ namespace Lab_rab_1_2_Safin_R.R.БПИ_23_02
         public MainWindow()
         {
             InitializeComponent();
-            FigureComboBox.SelectedIndex = 0;
         }
 
         private void FigureComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -75,19 +74,19 @@ namespace Lab_rab_1_2_Safin_R.R.БПИ_23_02
                     case "Прямоугольник":
                         double width = ParseDouble(widthTextBox?.Text, "Ширина");
                         double height = ParseDouble(heightTextBox?.Text, "Высота");
-                        Rectangle = new Rectangle("Прямоугольник", width, height); // Установка свойства
+                        Rectangle = new Rectangle("Прямоугольник", width, height);
                         figure = Rectangle;
                         break;
                     case "Ромб":
                         double d1 = ParseDouble(diagonal1TextBox?.Text, "Диагональ 1");
                         double d2 = ParseDouble(diagonal2TextBox?.Text, "Диагональ 2");
-                        Rhombus = new Romb("Ромб", d1, d2); // Установка свойства
+                        Rhombus = new Romb("Ромб", d1, d2);
                         figure = Rhombus;
                         break;
                     case "Эллипс":
                         double a = ParseDouble(semiMajorTextBox?.Text, "Большая полуось");
                         double b = ParseDouble(semiMinorTextBox?.Text, "Малая полуось");
-                        Ellipse = new Ellipse("Эллипс", a, b); // Установка свойства
+                        Ellipse = new Ellipse("Эллипс", a, b);
                         figure = Ellipse;
                         break;
                     default:
@@ -120,18 +119,16 @@ namespace Lab_rab_1_2_Safin_R.R.БПИ_23_02
         {
             if (!isDarkTheme)
             {
-                // Тёмная тема
                 this.Background = new SolidColorBrush(Color.FromRgb(45, 45, 48));
-                SetControlsTheme(this, Colors.LimeGreen, Color.FromRgb(30, 30, 30)); // белый текст, серый фон контролов
+                SetControlsTheme(this, Colors.LimeGreen, Color.FromRgb(30, 30, 30));
             }
             else
             {
-                // Светлая тема
                 this.Background = new SolidColorBrush(Colors.WhiteSmoke);
                 SetControlsTheme(this, Colors.Black, Colors.White);
             }
 
-            isDarkTheme = !isDarkTheme; // переключаем флаг
+            isDarkTheme = !isDarkTheme; 
         }
 
         private void SetControlsTheme(DependencyObject parent, Color foreground, Color background)
@@ -172,7 +169,6 @@ namespace Lab_rab_1_2_Safin_R.R.БПИ_23_02
                     window.Background = new SolidColorBrush(background);
                 }
 
-                // Рекурсивный обход
                 if (child is DependencyObject dep)
                     SetControlsTheme(dep, foreground, background);
             }

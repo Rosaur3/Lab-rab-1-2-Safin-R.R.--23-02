@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Lab_rab_1_2_Safin_R.R.БПИ_23_02"
         mc:Ignorable="d"
-        Title="Геометрические фигуры" Height="400" Width="400" MinHeight="250" MinWidth="300">
+        Title="Геометрические фигуры. Вариант 5." Height="400" Width="400" MinHeight="250" MinWidth="300">
     <Grid Margin="15">
         <Grid.RowDefinitions>
             <RowDefinition Height="20"/>
